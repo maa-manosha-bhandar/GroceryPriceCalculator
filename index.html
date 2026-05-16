@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#1a3a1a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MMB Calc">
+<link rel="manifest" href="manifest.json">
+<title>Maa Manosha Bhandar</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Noto+Sans+Bengali:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #1a6b2f;
+    --green-dark: #0f4020;
+    --green-light: #2d9a4a;
+    --gold: #e8a020;
+    --gold-light: #f5c842;
+    --cream: #fdf6e3;
+    --red: #c0392b;
+    --text: #1a1a1a;
+    --muted: #666;
+    --border: #d4c5a0;
+    --bg: #f9f3e3;
+    --white: #ffffff;
+    --shadow: 0 2px 12px rgba(0,0,0,0.12);
+    --radius: 12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: 'Baloo 2', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, var(--green-dark) 0%, var(--green) 100%);
+    color: white;
+    padding: 14px 16px 12px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 16px rgba(0,0,0,0.3);
+  }
+  header .shop-name {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    line-height: 1.2;
+  }
+  header .shop-sub {
+    font-size: 11px;
+    opacity: 0.75;
+    margin-top: 1px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .header-leaf {
+    font-size: 20px;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+
+  /* MAIN */
+  main { padding: 14px 14px 80px; }
+
+  /* SECTION CARD */
+  .card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+  .card-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--green);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .card-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ITEM NAME */
+  .item-name-input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 15px;
+    background: var(--cream);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .item-name-input:focus { border-color: var(--green); }
+
+  /* ROW LAYOUT */
+  .row { display: flex; gap: 10px; }
+  .row > * { flex: 1; }
+
+  /* LABELS */
+  label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* INPUTS */
+  input[type="number"], input[type="text"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    background: var(--cream);
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: none;
+    -moz-appearance: textfield;
+  }
+  input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
+  input[type="number"]:focus, input[type="text"]:focus { border-color: var(--green); }
+
+  /* UNIT SELECT */
+  .unit-select {
+    width: 100%;
+    padding: 10px 8px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    background: var(--cream);
+    outline: none;
+    transition: border-color 0.2s;
+    cursor: pointer;
+  }
+  .unit-select:focus { border-color: var(--green); }
+
+  /* MODE TOGGLE */
+  .mode-toggle {
+    display: flex;
+    background: #e8e0cc;
+    border-radius: 10px;
+    padding: 3px;
+    margin-bottom: 14px;
+  }
+  .mode-btn {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    background: transparent;
+    border-radius: 8px;
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--muted);
+  }
+  .mode-btn.active {
+    background: var(--white);
+    color: var(--green-dark);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  }
+
+  /* CALCULATE BUTTON */
+  .calc-btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--green) 0%, var(--green-light) 100%);
+    color: white;
+    border: none;
+    border-radius: var(--radius);
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 14px rgba(26,107,47,0.35);
+    transition: all 0.15s;
+    margin-bottom: 12px;
+  }
+  .calc-btn:active {
+    transform: scale(0.97);
+    box-shadow: 0 2px 8px rgba(26,107,47,0.3);
+  }
+
+  /* RESULT */
+  .result-card {
+    background: linear-gradient(135deg, var(--green-dark) 0%, #1a5c2a 100%);
+    color: white;
+    border-radius: var(--radius);
+    padding: 16px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    display: none;
+  }
+  .result-card.visible { display: block; animation: popIn 0.25s ease; }
+  @keyframes popIn {
+    from { transform: scale(0.95); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  .result-label {
+    font-size: 11px;
+    opacity: 0.7;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  .result-value {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--gold-light);
+    line-height: 1.1;
+  }
+  .result-unit {
+    font-size: 16px;
+    opacity: 0.8;
+    margin-top: 2px;
+  }
+  .result-item {
+    font-size: 13px;
+    opacity: 0.65;
+    margin-top: 6px;
+    font-style: italic;
+  }
+  .result-divider {
+    height: 1px;
+    background: rgba(255,255,255,0.15);
+    margin: 10px 0;
+  }
+
+  /* QUICK RESET */
+  .reset-btn {
+    width: 100%;
+    padding: 10px;
+    background: transparent;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 14px;
+    color: var(--muted);
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.15s;
+  }
+  .reset-btn:active { background: var(--border); }
+
+  /* UNIT CATEGORY BADGE */
+  .cat-badge {
+    display: inline-block;
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 20px;
+    font-weight: 600;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .cat-weight { background: #e8f4ea; color: var(--green); }
+  .cat-volume { background: #e8f0fc; color: #2563eb; }
+  .cat-count  { background: #fef3e2; color: #b45309; }
+
+  /* ERROR */
+  .error-msg {
+    color: var(--red);
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    padding: 8px;
+    display: none;
+  }
+  .error-msg.visible { display: block; }
+
+  /* BOTTOM NAV SPACER already in padding-bottom */
+
+  /* INSTALL BANNER */
+  #install-banner {
+    display: none;
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: var(--green-dark);
+    color: white;
+    padding: 12px 16px;
+    text-align: center;
+    font-size: 14px;
+    z-index: 200;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+  #install-banner button {
+    background: var(--gold);
+    color: #000;
+    border: none;
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-family: 'Baloo 2', sans-serif;
+    margin-left: 10px;
+    cursor: pointer;
+  }
+
+  select option[data-cat="weight"] { background: #e8f4ea; }
+  select option[data-cat="volume"] { background: #e8f0fc; }
+  select option[data-cat="count"]  { background: #fef3e2; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="shop-name"><span class="header-leaf">🌿</span>Maa Manosha Bhandar</div>
+  <div class="shop-sub">Grocery Price Calculator</div>
+</header>
+
+<main>
+
+  <!-- BASE SETUP -->
+  <div class="card">
+    <div class="card-title">📦 Item Setup</div>
+    <div style="margin-bottom:10px;">
+      <label>Item Name (optional)</label>
+      <input type="text" id="itemName" class="item-name-input" placeholder="e.g. Atta, Rice, Oil…">
+    </div>
+    <div class="row">
+      <div>
+        <label>Base Qty</label>
+        <input type="number" id="baseQty" placeholder="e.g. 1" min="0" step="any">
+      </div>
+      <div>
+        <label>Base Unit</label>
+        <select id="baseUnit" class="unit-select" onchange="onBaseUnitChange()"></select>
+      </div>
+    </div>
+    <div style="margin-top:10px;">
+      <label>Base Price (₹)</label>
+      <input type="number" id="basePrice" placeholder="e.g. 50" min="0" step="any">
+    </div>
+  </div>
+
+  <!-- CALCULATOR -->
+  <div class="card">
+    <div class="card-title">🧮 Calculate</div>
+
+    <div class="mode-toggle">
+      <button class="mode-btn active" id="btnQtyMode" onclick="setMode('qty')">📐 By Quantity</button>
+      <button class="mode-btn" id="btnAmtMode" onclick="setMode('amt')">💰 By Amount</button>
+    </div>
+
+    <!-- QTY MODE -->
+    <div id="qtyMode">
+      <div class="row">
+        <div>
+          <label>Enter Qty</label>
+          <input type="number" id="calcQty" placeholder="qty" min="0" step="any">
+        </div>
+        <div>
+          <label>Unit</label>
+          <select id="calcQtyUnit" class="unit-select"></select>
+        </div>
+      </div>
+    </div>
+
+    <!-- AMT MODE -->
+    <div id="amtMode" style="display:none;">
+      <div class="row">
+        <div>
+          <label>Enter Amount (₹)</label>
+          <input type="number" id="calcAmt" placeholder="₹" min="0" step="any">
+        </div>
+        <div>
+          <label>Answer in Unit</label>
+          <select id="calcAmtUnit" class="unit-select"></select>
+        </div>
+      </div>
+    </div>
+
+    <div class="error-msg" id="errorMsg">⚠️ Please fill all base fields correctly.</div>
+
+    <div style="margin-top:12px;">
+      <button class="calc-btn" onclick="calculate()">⚡ Calculate</button>
+    </div>
+
+    <!-- RESULT -->
+    <div class="result-card" id="resultCard">
+      <div class="result-label" id="resultLabel">Price</div>
+      <div class="result-value" id="resultValue">—</div>
+      <div class="result-unit" id="resultUnit"></div>
+      <div class="result-divider"></div>
+      <div class="result-item" id="resultItem"></div>
+    </div>
+
+    <button class="reset-btn" onclick="resetCalc()">↺ Reset Calculator</button>
+  </div>
+
+</main>
+
+<div id="install-banner">
+  📲 Add to Home Screen for quick access
+  <button id="installBtn">Install</button>
+  <button onclick="document.getElementById('install-banner').style.display='none'" style="background:transparent;color:white;border:none;font-size:18px;cursor:pointer;margin-left:4px;">✕</button>
+</div>
+
+<script>
+// ===================== UNIT DATA =====================
+// base unit for each category used for conversion
+// weight base: gram, volume base: ml, count base: piece
+
+const UNITS = {
+  weight: [
+    { id:'gm',      label:'gm (gram)',       toBase: 1,       fromBase: 1 },
+    { id:'kg',      label:'kg (kilogram)',    toBase: 1000,    fromBase: 0.001 },
+    { id:'quintal', label:'quintal (100 kg)', toBase: 100000,  fromBase: 0.00001 },
+    { id:'tonne',   label:'tonne (1000 kg)',  toBase: 1000000, fromBase: 0.000001 },
+    { id:'mg',      label:'mg (milligram)',   toBase: 0.001,   fromBase: 1000 },
+  ],
+  volume: [
+    { id:'ml',    label:'ml (millilitre)', toBase: 1,    fromBase: 1 },
+    { id:'litre', label:'litre',           toBase: 1000, fromBase: 0.001 },
+  ],
+  count: [
+    { id:'piece',       label:'piece',               toBase: 1,   fromBase: 1 },
+    { id:'dozen',       label:'dozen (12 pcs)',       toBase: 12,  fromBase: 1/12 },
+    { id:'half-dozen',  label:'half-dozen (6 pcs)',   toBase: 6,   fromBase: 1/6 },
+    { id:'tray',        label:'tray (30 pcs)',        toBase: 30,  fromBase: 1/30 },
+    { id:'gross',       label:'gross (144 pcs)',      toBase: 144, fromBase: 1/144 },
+    { id:'pack',        label:'pack',                 toBase: 1,   fromBase: 1 },
+    { id:'bundle',      label:'bundle',               toBase: 1,   fromBase: 1 },
+    { id:'bag',         label:'bag',                  toBase: 1,   fromBase: 1 },
+    { id:'box',         label:'box',                  toBase: 1,   fromBase: 1 },
+    { id:'sack',        label:'sack',                 toBase: 1,   fromBase: 1 },
+    { id:'crate',       label:'crate',                toBase: 1,   fromBase: 1 },
+  ]
+};
+
+const CAT_LABEL = { weight: 'Weight', volume: 'Volume', count: 'Count/Pack' };
+const CAT_EMO   = { weight: '⚖️', volume: '💧', count: '📦' };
+
+function getUnit(id) {
+  for (const cat of Object.keys(UNITS)) {
+    const u = UNITS[cat].find(u => u.id === id);
+    if (u) return { ...u, cat };
+  }
+  return null;
+}
+
+function getCatOf(id) { return getUnit(id)?.cat || null; }
+
+// ===================== POPULATE SELECTS =====================
+function populateSelect(sel, filterCat = null) {
+  sel.innerHTML = '';
+  for (const [cat, units] of Object.entries(UNITS)) {
+    if (filterCat && cat !== filterCat) continue;
+    const grp = document.createElement('optgroup');
+    grp.label = `${CAT_EMO[cat]} ${CAT_LABEL[cat]}`;
+    units.forEach(u => {
+      const o = document.createElement('option');
+      o.value = u.id;
+      o.textContent = u.label;
+      o.dataset.cat = cat;
+      grp.appendChild(o);
+    });
+    sel.appendChild(grp);
+  }
+}
+
+function onBaseUnitChange() {
+  const cat = getCatOf(document.getElementById('baseUnit').value);
+  populateSelect(document.getElementById('calcQtyUnit'), cat);
+  populateSelect(document.getElementById('calcAmtUnit'), cat);
+  clearResult();
+}
+
+// ===================== INIT =====================
+window.onload = () => {
+  populateSelect(document.getElementById('baseUnit'));
+  onBaseUnitChange(); // populate calc units matching default
+};
+
+// ===================== MODE =====================
+let mode = 'qty';
+function setMode(m) {
+  mode = m;
+  document.getElementById('qtyMode').style.display = m === 'qty' ? '' : 'none';
+  document.getElementById('amtMode').style.display  = m === 'amt' ? '' : 'none';
+  document.getElementById('btnQtyMode').classList.toggle('active', m === 'qty');
+  document.getElementById('btnAmtMode').classList.toggle('active', m === 'amt');
+  clearResult();
+}
+
+// ===================== CALCULATE =====================
+function calculate() {
+  const errEl = document.getElementById('errorMsg');
+  errEl.classList.remove('visible');
+
+  const baseQty   = parseFloat(document.getElementById('baseQty').value);
+  const basePrice = parseFloat(document.getElementById('basePrice').value);
+  const baseUnitId = document.getElementById('baseUnit').value;
+  const itemName  = document.getElementById('itemName').value.trim() || 'Item';
+
+  if (!baseQty || !basePrice || baseQty <= 0 || basePrice <= 0) {
+    errEl.textContent = '⚠️ Please enter a valid Base Qty and Base Price.';
+    errEl.classList.add('visible');
+    return;
+  }
+
+  const baseU = getUnit(baseUnitId);
+  // base price per base unit (in grams / ml / pieces)
+  const pricePerBaseUnit = basePrice / (baseQty * baseU.toBase);
+
+  if (mode === 'qty') {
+    const calcQty    = parseFloat(document.getElementById('calcQty').value);
+    const calcUnitId = document.getElementById('calcQtyUnit').value;
+    if (!calcQty || calcQty <= 0) {
+      errEl.textContent = '⚠️ Please enter a quantity to calculate.';
+      errEl.classList.add('visible'); return;
+    }
+    const calcU = getUnit(calcUnitId);
+    const qtyInBase = calcQty * calcU.toBase;
+    const price = pricePerBaseUnit * qtyInBase;
+
+    showResult(
+      'Price to Charge',
+      '₹ ' + fmt(price),
+      '',
+      `${itemName} — ${calcQty} ${calcU.label} @ ₹${fmt(basePrice)}/${baseQty} ${baseU.label}`
+    );
+
+  } else {
+    const calcAmt    = parseFloat(document.getElementById('calcAmt').value);
+    const calcUnitId = document.getElementById('calcAmtUnit').value;
+    if (!calcAmt || calcAmt <= 0) {
+      errEl.textContent = '⚠️ Please enter an amount (₹).';
+      errEl.classList.add('visible'); return;
+    }
+    const calcU = getUnit(calcUnitId);
+    // how many base-units can we give for calcAmt?
+    const baseUnitsGiven = calcAmt / pricePerBaseUnit;
+    // convert to desired unit
+    const qtyInUnit = baseUnitsGiven * calcU.fromBase;
+
+    showResult(
+      'Quantity to Give',
+      fmt(qtyInUnit),
+      calcU.label,
+      `${itemName} — ₹${fmt(calcAmt)} worth @ ₹${fmt(basePrice)}/${baseQty} ${baseU.label}`
+    );
+  }
+}
+
+function showResult(label, value, unit, info) {
+  document.getElementById('resultLabel').textContent = label;
+  document.getElementById('resultValue').textContent = value;
+  document.getElementById('resultUnit').textContent  = unit;
+  document.getElementById('resultItem').textContent  = info;
+  const card = document.getElementById('resultCard');
+  card.classList.remove('visible');
+  void card.offsetWidth; // reflow for animation
+  card.classList.add('visible');
+}
+
+function clearResult() {
+  document.getElementById('resultCard').classList.remove('visible');
+  document.getElementById('errorMsg').classList.remove('visible');
+}
+
+function resetCalc() {
+  document.getElementById('calcQty').value = '';
+  document.getElementById('calcAmt').value = '';
+  clearResult();
+}
+
+function fmt(n) {
+  if (n === undefined || isNaN(n)) return '—';
+  if (n >= 1000) return n.toFixed(2);
+  if (n >= 10)   return n.toFixed(2);
+  if (n >= 1)    return n.toFixed(3);
+  return n.toFixed(4);
+}
+
+// ===================== PWA / INSTALL =====================
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById('install-banner').style.display = 'block';
+});
+document.getElementById('installBtn').addEventListener('click', async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  const { outcome } = await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  document.getElementById('install-banner').style.display = 'none';
+});
+window.addEventListener('appinstalled', () => {
+  document.getElementById('install-banner').style.display = 'none';
+});
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
